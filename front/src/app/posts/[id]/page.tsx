@@ -11,6 +11,8 @@ import type { components } from "@/lib/backend/apiV1/schema";
 
 type PostWithContentDto = components["schemas"]["PostWithContentDto"];
 type PostCommentDto = components["schemas"]["PostCommentDto"];
+type RsDataVoid = components["schemas"]["RsDataVoid"];
+type RsDataPostCommentDto = components["schemas"]["RsDataPostCommentDto"];
 
 function usePost(id: number) {
   const [post, setPost] = useState<PostWithContentDto | null>(null);
@@ -52,7 +54,10 @@ function usePostComments(postId: number) {
       });
   }, [postId]);
 
-  const deleteComment = (commentId: number, onSuccess: (data: { msg: string }) => void) => {
+  const deleteComment = (
+    commentId: number,
+    onSuccess: (data: RsDataVoid) => void,
+  ) => {
     apiFetch(`/api/v1/posts/${postId}/comments/${commentId}`, {
       method: "DELETE",
     })
@@ -68,7 +73,10 @@ function usePostComments(postId: number) {
       });
   };
 
-  const writeComment = (content: string, onSuccess: (data: { msg: string }) => void) => {
+  const writeComment = (
+    content: string,
+    onSuccess: (data: RsDataPostCommentDto) => void,
+  ) => {
     apiFetch(`/api/v1/posts/${postId}/comments`, {
       method: "POST",
       body: JSON.stringify({
@@ -90,7 +98,7 @@ function usePostComments(postId: number) {
   const modifyComment = (
     commentId: number,
     content: string,
-    onSuccess: (data: { msg: string }) => void,
+    onSuccess: (data: RsDataVoid) => void,
   ) => {
     apiFetch(`/api/v1/posts/${postId}/comments/${commentId}`, {
       method: "PUT",
