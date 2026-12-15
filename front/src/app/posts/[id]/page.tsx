@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type PostWithContentDto = components["schemas"]["PostDto"];
+type PostWithContentDto = components["schemas"]["PostWithContentDto"];
 type PostCommentDto = components["schemas"]["PostCommentDto"];
 
 function usePost(id: number) {
@@ -125,6 +125,7 @@ function PostInfo({ postState }: { postState: ReturnType<typeof usePost> }) {
   if (post == null) return <div>로딩중...</div>;
 
   const deletePost = () => {
+    if (post.id == null) return;
     if (!confirm(`${post.id}번 글을 정말로 삭제하시겠습니까?`)) return;
 
     _deletePost(post.id, () => {
@@ -257,6 +258,7 @@ function PostCommentListItem({
       return;
     }
 
+    if (comment.id == null) return;
     modifyComment(comment.id, contentTextarea.value, (data) => {
       alert(data.msg);
       toggleModifyMode();
@@ -290,7 +292,9 @@ function PostCommentListItem({
       </button>
       <button
         className="p-2 rounded border"
-        onClick={() => deleteComment(comment.id)}
+        onClick={() => {
+          if (comment.id != null) deleteComment(comment.id);
+        }}
       >
         삭제
       </button>
