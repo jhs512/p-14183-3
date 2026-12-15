@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "tsc": "next typegen && tsc --noEmit"
+    "tsc": "next typegen && tsc --noEmit",
+    "check": "pnpm format && pnpm tsc && pnpm lint"
   },
   "dependencies": {
     "next": "16.4.6",
