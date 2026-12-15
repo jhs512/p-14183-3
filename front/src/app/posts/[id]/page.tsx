@@ -38,7 +38,7 @@ function usePost(id: number) {
 
 function usePostComments(postId: number) {
   const [postComments, setPostComments] = useState<PostCommentDto[] | null>(
-    null
+    null,
   );
 
   useEffect(() => {
@@ -87,7 +87,7 @@ function usePostComments(postId: number) {
   const modifyComment = (
     commentId: number,
     content: string,
-    onSuccess: (data: { msg: string }) => void
+    onSuccess: (data: { msg: string }) => void,
   ) => {
     apiFetch(`/api/v1/posts/${postId}/comments/${commentId}`, {
       method: "PUT",
@@ -98,8 +98,8 @@ function usePostComments(postId: number) {
 
         setPostComments(
           postComments.map((comment) =>
-            comment.id === commentId ? { ...comment, content } : comment
-          )
+            comment.id === commentId ? { ...comment, content } : comment,
+          ),
         );
 
         onSuccess(data);
@@ -140,7 +140,10 @@ function PostInfo({ postState }: { postState: ReturnType<typeof usePost> }) {
       <div style={{ whiteSpace: "pre-line" }}>{post.content}</div>
 
       <div className="flex gap-2">
-        <button className="p-2 rounded border cursor-pointer" onClick={deletePost}>
+        <button
+          className="p-2 rounded border cursor-pointer"
+          onClick={deletePost}
+        >
           삭제
         </button>
         <Link className="p-2 rounded border" href={`/posts/${post.id}/edit`}>
@@ -159,14 +162,14 @@ function PostCommentWrite({
   const { postId, writeComment } = postCommentsState;
 
   const handleCommentWriteFormSubmit = (
-    e: React.SyntheticEvent<HTMLFormElement>
+    e: React.SyntheticEvent<HTMLFormElement>,
   ) => {
     e.preventDefault();
 
     const form = e.currentTarget;
 
     const contentTextarea = form.elements.namedItem(
-      "content"
+      "content",
     ) as HTMLTextAreaElement;
 
     contentTextarea.value = contentTextarea.value.trim();
@@ -241,7 +244,7 @@ function PostCommentListItem({
     const form = e.currentTarget;
 
     const contentTextarea = form.elements.namedItem(
-      "content"
+      "content",
     ) as HTMLTextAreaElement;
 
     contentTextarea.value = contentTextarea.value.trim();
